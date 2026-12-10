@@ -126,7 +126,7 @@ function share(id, btn){
 function showCollection(){
   const l = L(), m = seenMap(), ids = allIds();
   const hint = id => { let w = ''; try { w = clean(T(ENDINGS[id].why)); } catch(e){}
-    w = w.replace(/^[^:]{0,20}:\s*/, '').replace(/\{\w\}/g, '…'); const c = w.search(/[,.;]/); if(c > 25) w = w.slice(0, c);
+    w = w.replace(/^[^:]{0,20}:\s*/, '').replace(/\{\w+\}/g, '…'); const c = w.search(/[,.;]/); if(c > 25) w = w.slice(0, c);
     if(w.length > 90) w = w.slice(0, 87).replace(/\s+\S*$/, '') + '…'; return w ? '? ??? (' + w + ')' : '? ???'; };
   const lines = ids.map(id => m[id] ? '+ ' + clean(T(ENDINGS[id].title)) : hint(id));
   present({pic:'prig', scene:'road', time: l.count.replace('{a}', seenIds().length).replace('{b}', ids.length), title: l.head, text: lines.join('\n'),
