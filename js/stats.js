@@ -8,19 +8,29 @@
   const uq = [];
   u.onload = () => { while(uq.length) uq.shift()(); };
   const q = [];
-  function ev(path, title){
+  function ev(path, title, data){
     if(window.__autoplay) return;
     const send = () => { try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} };
     if(window.goatcounter && window.goatcounter.count) send(); else q.push(send);
-    const us = () => { try { window.umami.track(title || path); } catch(e){} };
+    const us = () => { try { const d = Object.assign({lang: lang()}, data || {}); window.umami.track(title || path, d); } catch(e){} };
     if(window.umami && window.umami.track) us(); else uq.push(us);
   }
   s.onload = () => { while(q.length) q.shift()(); };
   const lang = () => (typeof LANG !== 'undefined' ? LANG : 'ru');
   function wrap(name, fn){ const old = window[name]; if(typeof old !== 'function') return;
     window[name] = function(){ try { fn.apply(this, arguments); } catch(e){} return old.apply(this, arguments); }; }
-  wrap('newGame', () => ev('new-game-' + lang(), 'Новая игра (' + lang() + ')'));
-  wrap('finish', id => { if(!id) return; let t = id; try { t = T(ENDINGS[id].title) || id; } catch(e){} ev('ending-' + id, 'Концовка: ' + t); });
+  const LN = {ru:'русский', uk:'українська', en:'english'};
+  const chap = () => (S && (S.k3 ? 'После Кремля' : S.ch3 ? 'Глава 3' : S.msk ? 'Штурм Москвы' : 'Марш')) || '?';
+  let t0 = 0;
+  wrap('newGame', () => { t0 = Date.now(); ev('new-game-' + lang(), 'Новая игра (' + (LN[lang()]||lang()) + ')'); });
+  wrap('finish', id => { if(!id || (S && S.end === id)) return; let t = id, tier = '';
+    try { const ru = ENDINGS[id].title; t = (ru && ru.ru) || T(ru) || id; tier = ENDINGS[id].tier; } catch(e){}
+    const mins = t0 ? Math.round((Date.now() - t0) / 60000) : null;
+    ev('ending-' + id, 'Концовка: ' + t, {ending: t, id: id, tier: tier, chapter: chap(), minutes: mins, hour: S && S.hour});
+    ev('ending-any-' + lang(), 'Дошёл до концовки (' + (LN[lang()]||lang()) + ')', {ending: t}); });
+  wrap('contGame', () => ev('continue', 'Продолжить сохранение'));
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#t-langs button, .langs button');
+    if(b) setTimeout(() => ev('lang-' + lang(), 'Выбрал язык: ' + (LN[lang()]||lang())), 0); }, true);
   // chapters: report once per game when the state first appears
   setInterval(() => {
     try {
@@ -38,4 +48,5 @@
     else if(a.classList.contains('tg')) ev('author-tg', 'Клик на автора (Telegram)');
     else ev('donate-' + (a.href.indexOf('t.me') >= 0 ? 'tg' : 'web'), 'Донат: ' + a.textContent);
   }, true);
+  try { if(document.getElementById("s-title").classList.contains("on")) renderTitle(); } catch(e){}
 })();
