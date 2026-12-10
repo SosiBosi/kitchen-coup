@@ -1,11 +1,12 @@
 // Site chrome: fullscreen toggle, author credit, donate link.
 const DONATE = { tg: 'https://t.me/tribute/app?startapp=dW7i', web: 'https://web.tribute.tg/d/W7i' };
-const AUTHOR_TG = 'gogdbl';
+const AUTHOR_TG = 'gogdbl', STUDIO_TG = 'gogdblf';
 (function(){
   const L = o => (typeof T === 'function' ? T(o) : o.ru);
   const S_ = {
     fs:  {ru:'Полный экран', uk:'Повний екран', en:'Fullscreen'},
     by:  {ru:'автор', uk:'автор', en:'by'},
+    st:  {ru:'канал студии', uk:'канал студії', en:'studio channel'},
     don: {ru:'♥ Поддержать автора', uk:'♥ Підтримати автора', en:'♥ Support the author'},
     dtg: {ru:'Через Telegram Tribute', uk:'Через Telegram Tribute', en:'Via Telegram Tribute'},
     dweb:{ru:'Через сайт Tribute', uk:'Через сайт Tribute', en:'Via Tribute website'},
@@ -48,6 +49,7 @@ const AUTHOR_TG = 'gogdbl';
     c.innerHTML = '';
     const a = document.createElement('a'); a.href = 'https://t.me/' + AUTHOR_TG; a.target = '_blank'; a.rel = 'noopener';
     a.className = 'tg'; a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.4 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span>' + L(S_.by) + ' @' + AUTHOR_TG + '</span>'; c.appendChild(a);
+    const a2 = a.cloneNode(true); a2.href = 'https://t.me/' + STUDIO_TG; a2.querySelector('span').textContent = L(S_.st) + ' @' + STUDIO_TG; c.appendChild(a2);
     const fb = document.getElementById('fs-btn'); if(fb) fb.title = L(S_.fs) + ' (F)';
   }
   document.addEventListener('keydown', e => {
