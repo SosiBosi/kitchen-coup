@@ -1,6 +1,6 @@
 // Site chrome: fullscreen toggle, author credit, donate link.
 const DONATE = { tg: 'https://t.me/tribute/app?startapp=dW7i', web: 'https://web.tribute.tg/d/W7i' };
-const AUTHOR_TG = 'gogdbl', STUDIO_TG = 'gogdblf';
+const AUTHOR_TG = 'gogdbl', STUDIO_TG = 'gogdblq';
 (function(){
   const L = o => (typeof T === 'function' ? T(o) : o.ru);
   const S_ = {

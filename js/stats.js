@@ -45,7 +45,7 @@
     const a = e.target.closest && e.target.closest('.don-sub a, .don-b, #t-credit a.tg');
     if(!a) return;
     if(a.classList.contains('don-b')) ev('donate-open', 'Донат: открыл выбор');
-    else if(a.classList.contains('tg')) { if(/gogdblf/.test(a.href)) ev('studio-tg', 'Клик на канал студии (Telegram)'); else ev('author-tg', 'Клик на автора (Telegram)'); }
+    else if(a.classList.contains('tg')) { if(/gogdblq/.test(a.href)) ev('studio-tg', 'Клик на канал студии (Telegram)'); else ev('author-tg', 'Клик на автора (Telegram)'); }
     else ev('donate-' + (a.href.indexOf('t.me') >= 0 ? 'tg' : 'web'), 'Донат: ' + a.textContent);
   }, true);
   try { if(document.getElementById("s-title").classList.contains("on")) renderTitle(); } catch(e){}
