@@ -573,7 +573,7 @@ render = function(){ const r = _render.apply(this, arguments);
     const s = document.createElement('span'); s.className = 'utl-tr'; s.style.cssText = 'opacity:.65;font-size:12px;white-space:nowrap';
     s.textContent = ` · ${T(UI.utlTr)}: ${T(UI.utkin)} ${Math.round(S.utk)} / ${T(tx('Губа','Губа','Guba'))} ${Math.round(S.guba)}`;
     const u = A.querySelector('.adv.utk'); if(u) u.appendChild(s);
-    else { const d = document.createElement('div'); d.className = 'adv utk'; d.appendChild(s); const first = A.querySelector('.adv'); if(first) first.after(d); else A.prepend(d); }
+    else { const first = A.querySelector('.adv'); if(first) first.appendChild(s); }   // no Utkin line this turn: no empty row
   } catch(e){ console.warn(e); }
   return r; };
 

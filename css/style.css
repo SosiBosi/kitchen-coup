@@ -342,7 +342,11 @@ button{touch-action:manipulation}
   #debug{width:100%}
 }
 @media (max-width:760px) and (orientation:portrait){
-  #gchat{box-sizing:border-box;max-height:3.2em}
+  #gchat{box-sizing:content-box;max-height:2.7em}
+}
+@media (max-width:760px){
+  #gchat .gc-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+  #gchat .gc-l:not(:nth-last-child(-n+2)){display:none}
 }
 /* landscape phones */
 @media (max-height:520px) and (orientation:landscape){
