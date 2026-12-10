@@ -1,6 +1,6 @@
 // Anonymous play stats via GoatCounter (no cookies, no personal data). Only counts on the public site.
 (function(){
-  if(!/github\.io$/.test(location.hostname)) return;
+  if(/^(localhost|127\.|\[::1\]|$)/.test(location.hostname) || location.protocol === 'file:') return;
   const s = document.createElement('script'); s.async = true; s.src = '//gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://kitchencoup.goatcounter.com/count'); document.head.appendChild(s);
   const u = document.createElement('script'); u.defer = true; u.src = 'https://cloud.umami.is/script.js';
