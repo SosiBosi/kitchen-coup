@@ -99,7 +99,7 @@
       if(rare.length){ rows.push('', t(W.rare) + ':'); rare.forEach(([id, p]) => rows.push('• ' + title(id) + ', ' + t(W.rareN).replace('{p}', p))); }
     }
     present({pic:'prig', scene:'road', time: t(W.btn).replace(/^\S+\s/, ''), title: t(W.head), text: rows.join('\n'),
-      buttons:[{html: t(W.back), fn: () => toTitle()}]});
+      buttons:[...(window.kcShowHistory ? [{html: '📜 ' + t({ru:'История забегов', uk:'Історія забігів', en:'Run history'}), fn: () => window.kcShowHistory()}] : []), {html: t(W.back), fn: () => toTitle()}]});
     const el = document.getElementById('ev-text'); if(el) el.classList.add('kc-list');
   }
 

@@ -437,3 +437,10 @@ button:focus:not(:focus-visible){outline:none}
 }
 @media (pointer:coarse),(max-width:1024px){#actions .talk-btn{min-height:44px}}
 .ev-panel .tag{line-height:1.6}
+
+/* modes / share */
+#gchat .gc-l{pointer-events:auto;cursor:copy}
+#gchat .gc-l:hover{color:#fff}
+#kc-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#16120f;border:2px solid var(--line);color:#e8dfcc;padding:6px 12px;font-size:12px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+#kc-toast.on{opacity:1}
+.mode-tag{margin-top:6px;color:#e0a040;font-size:.9em;letter-spacing:1px}

@@ -18,16 +18,7 @@ function ensure(){
   } catch(e){ ctx = null; }
   return ctx;
 }
-const files = {};
-['click','heli','win','lose'].forEach(n => {
-  const f = files[n] = {ok:false, a:null};
-  try {
-    const a = new Audio(); a.preload = 'auto';
-    a.addEventListener('canplaythrough', () => { f.ok = true; }, {once:true});
-    a.addEventListener('error', () => { f.ok = false; if(!f.a2){ f.a2 = true; a.src = 'audio/sfx/' + n + '.ogg'; } else f.dead = true; });
-    a.src = 'audio/sfx/' + n + '.mp3'; f.a = a;
-  } catch(e){}
-});
+const files = {}; // sound is fully procedural now (no audio/sfx files)
 function playFile(n, gain){
   const f = files[n]; if(!f || !f.ok || !f.a) return false;
   try { const c = f.a.cloneNode(); c.volume = Math.min(1, gain); const p = c.play(); if(p && p.catch) p.catch(() => {}); return true; } catch(e){ return false; }
@@ -134,7 +125,10 @@ function share(id, btn){
 }
 function showCollection(){
   const l = L(), m = seenMap(), ids = allIds();
-  const lines = ids.map(id => m[id] ? '+ ' + clean(T(ENDINGS[id].title)) : '? ???');
+  const hint = id => { let w = ''; try { w = clean(T(ENDINGS[id].why)); } catch(e){}
+    w = w.replace(/^[^:]{0,20}:\s*/, '').replace(/\{\w\}/g, '…'); const c = w.search(/[,.;]/); if(c > 25) w = w.slice(0, c);
+    if(w.length > 90) w = w.slice(0, 87).replace(/\s+\S*$/, '') + '…'; return w ? '? ??? (' + w + ')' : '? ???'; };
+  const lines = ids.map(id => m[id] ? '+ ' + clean(T(ENDINGS[id].title)) : hint(id));
   present({pic:'prig', scene:'road', time: l.count.replace('{a}', seenIds().length).replace('{b}', ids.length), title: l.head, text: lines.join('\n'),
     buttons:[{html: l.ok, fn: () => toTitle()}]});
   const t = $('ev-text'); if(t) t.classList.add('kc-list');
