@@ -3,11 +3,17 @@
   if(!/github\.io$/.test(location.hostname)) return;
   const s = document.createElement('script'); s.async = true; s.src = '//gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://kitchencoup.goatcounter.com/count'); document.head.appendChild(s);
+  const u = document.createElement('script'); u.defer = true; u.src = 'https://cloud.umami.is/script.js';
+  u.setAttribute('data-website-id', '08d0ab71-884a-426c-a85c-3b2cad223357'); document.head.appendChild(u);
+  const uq = [];
+  u.onload = () => { while(uq.length) uq.shift()(); };
   const q = [];
   function ev(path, title){
     if(window.__autoplay) return;
     const send = () => { try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} };
     if(window.goatcounter && window.goatcounter.count) send(); else q.push(send);
+    const us = () => { try { window.umami.track(title || path); } catch(e){} };
+    if(window.umami && window.umami.track) us(); else uq.push(us);
   }
   s.onload = () => { while(q.length) q.shift()(); };
   const lang = () => (typeof LANG !== 'undefined' ? LANG : 'ru');
