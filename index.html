@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Кухонный путч</title>
+<meta name="description" content="Пиксельная сатира на кухонный путч: ведите колонну, торгуйтесь, выбирайте судьбу. Много концовок, три языка.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0d0b'/%3E%3Crect x='2' y='9' width='12' height='5' fill='%23a3180c'/%3E%3Crect x='3' y='5' width='10' height='4' fill='%23e0a040'/%3E%3Crect x='6' y='2' width='4' height='3' fill='%23e9e0cc'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кухонный путч">
+<meta property="og:description" content="Пиксельная сатира на кухонный путч: ведите колонну, торгуйтесь, выбирайте судьбу. Много концовок, три языка.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Кухонный путч">
+<meta name="twitter:description" content="Пиксельная сатира на кухонный путч: ведите колонну, торгуйтесь, выбирайте судьбу. Много концовок, три языка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- TITLE -->
+  <section id="s-title" class="screen on">
+    <canvas id="title-cv" width="320" height="180"></canvas>
+    <div class="title-box">
+      <h1 id="t-name">KITCHEN COUP</h1>
+      <div id="t-sub" class="sub"></div>
+      <div id="t-menu" class="menu"></div>
+      <div class="langs" id="t-langs"></div>
+    </div>
+    <div class="ver">prototype 0.2</div>
+  </section>
+
+  <!-- MAIN GAME -->
+  <section id="s-game" class="screen">
+    <header id="hud"></header>
+    <canvas id="map-cv" width="480" height="150"></canvas>
+    <div id="game-main">
+      <div id="actions"></div>
+      <div id="side">
+        <div id="node-info"></div>
+        <div id="log"></div>
+      </div>
+    </div>
+    <div id="ticker"><div id="ticker-in"></div></div>
+  </section>
+
+  <!-- EVENT: full-screen scene -->
+  <section id="s-event" class="screen scene">
+    <canvas id="ev-bg" class="bg" width="320" height="180"></canvas>
+    <canvas id="ev-pic" class="portrait" width="64" height="80"></canvas>
+    <div class="vig"></div>
+    <div class="ev-panel">
+      <div id="ev-time" class="tag"></div>
+      <h2 id="ev-title"></h2>
+      <p id="ev-text"></p>
+      <div id="ev-ch"></div>
+    </div>
+  </section>
+
+  <!-- ARRIVAL interstitial -->
+  <section id="s-arrive" class="screen">
+    <canvas id="arr-cv" width="200" height="112"></canvas>
+    <div class="arr-box"><div id="arr-time" class="tag"></div><div id="arr-name"></div><div id="arr-line"></div></div>
+  </section>
+
+  <!-- NEGOTIATION -->
+  <section id="s-deal" class="screen">
+    <div class="card wide">
+      <h2 id="deal-title"></h2>
+      <div id="deal-lev"></div>
+      <div id="deal-list"></div>
+      <div id="deal-sum"></div>
+      <div id="deal-btns"></div>
+    </div>
+  </section>
+
+  <!-- ENDING -->
+  <section id="s-end" class="screen scene">
+    <canvas id="end-bg" class="bg" width="320" height="180"></canvas>
+    <canvas id="end-pic" class="portrait" width="64" height="80"></canvas>
+    <div class="vig"></div>
+    <div class="ev-panel">
+      <div id="end-tier" class="tag"></div>
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <p id="end-epi" class="epi"></p>
+      <div id="end-stats"></div>
+      <div id="end-btns"></div>
+    </div>
+  </section>
+
+  <!-- DEBUG -->
+  <aside id="debug"></aside>
+  <div id="grain"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/endings_v3.js"></script>
+<script src="js/events_history.js" onerror="void 0"></script>
+<script src="js/events_memes.js" onerror="void 0"></script>
+<script src="js/events_quick.js"></script>
+<script src="js/events_tiktok.js"></script>
+<script src="js/events_v3.js" onerror="void 0"></script>
+<script src="js/events_v4.js" onerror="void 0"></script>
+<script src="js/stops.js" onerror="void 0"></script>
+<script src="js/advisor.js" onerror="void 0"></script>
+<script src="js/v3.js"></script>
+<script src="js/v5.js"></script>
+<script src="js/rostov.js"></script>
+  <script src="js/stand.js"></script>
+  <script src="js/content_v6.js" onerror="void 0"></script>
+<script src="js/gen/portraits.js"></script>
+<script src="js/art.js"></script>
+  <script src="js/map.js"></script>
+<script src="js/anim.js" onerror="void 0"></script>
+<script src="js/game.js"></script>
+<script src="js/v6.js"></script>
+<script src="js/mech_v7.js" onerror="void 0"></script>
+<script src="js/mech_night.js" onerror="void 0"></script>
+<script src="js/utkin_line.js" onerror="void 0"></script>
+<script src="js/guba_line.js" onerror="void 0"></script>
+<script src="js/ev_road.js" onerror="void 0"></script>
+<script src="js/ev_cities.js" onerror="void 0"></script>
+<script src="js/ev_retreat.js" onerror="void 0"></script>
+<script src="js/ch_moscow.js" onerror="void 0"></script>
+<script src="js/ch3_after.js" onerror="void 0"></script>
+<script src="js/ch3_kremlin.js" onerror="void 0"></script>
+<script src="js/rollback.js" onerror="void 0"></script>
+<script src="js/talk.js" onerror="void 0"></script>
+<script src="js/gen/text_overrides.js" onerror="void 0"></script>
+<script src="js/music.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/site.js"></script>
+<script src="js/editor.js" onerror="void 0"></script>
+</body>
+</html>

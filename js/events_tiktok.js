@@ -1,0 +1,96 @@
+// Events built on what actually circulates under #пригожин / #пригожинмем / #мистерп / #шойгугерасимов on TikTok.
+EVENTS.push(
+  {id:'t_where', cond:S=>S.hour>=2, w:3, pic:'prig',
+   title:{ru:`ГДЕ?!`, uk:`ДЕ?!`, en:`WHERE?!`},
+   text:{ru:`Бойцы просят записать ещё одно обращение. Классика: «Шойгу! Герасимов! Где…» дальше на ваш выбор.`,
+         uk:`Бійці просять записати ще одне звернення. Класика: «Шойгу! Герасимов! Де…» далі на ваш вибір.`,
+         en:`The boys want another video. The classic: "Shoigu! Gerasimov! Where is the…" you fill in the rest.`},
+   ch:[{t:{ru:`«…боеприпасы?!»`, uk:`«…боєприпаси?!»`, en:`"…AMMO?!"`}, h:{ru:`Бойцы бодрее, шум. Кремль злее`, uk:`Бійці бадьоріші, галас. Кремль лютіший`, en:`Morale up, buzz. The Kremlin gets angrier`}, fx:{hype:8, morale:5, rage:6}},
+       {t:{ru:`«…котлеты?!»`, uk:`«…котлети?!»`, en:`"…the cutlets?!"`}, h:{ru:`Смех в сети. Бойцы не поймут`, uk:`Сміх у мережі. Бійці не зрозуміють`, en:`Laughs online. The men won't get it`}, fx:{popcorn:12, hype:4, morale:-2}},
+       {t:{ru:`«…зарплата?!»`, uk:`«…зарплата?!»`, en:`"…our paycheck?!"`}, h:{ru:`Бойцы оценят. Кремль злее`, uk:`Бійці оцінять. Кремль лютіший`, en:`The men approve. The Kremlin gets angrier`}, fx:{morale:8, love:3, rage:4}}]},
+
+  {id:'t_mrp', cond:S=>S.hour>=8, w:3, pic:'mrp',
+   title:{ru:`НЕКИЙ`, uk:`ДЕХТО`, en:`A CERTAIN SOMEONE`},
+   text:{ru:`Некий человек. В некой стране. Некий мистер П. Когда.`,
+         uk:`Якась людина. У якійсь країні. Якийсь містер П. Коли.`,
+         en:`A certain man. In a certain country. A certain Mr. P. When.`},
+   ch:[{t:{ru:`Понял. Сбавить тон`, uk:`Зрозумів. Збавити тон`, en:`Understood. Tone it down`}, h:{ru:`Кремль остынет. Шума меньше`, uk:`Кремль охолоне. Галасу менше`, en:`The Kremlin cools. Less buzz`}, fx:{rage:-8, hype:-4}},
+       {t:{ru:`«Когда, что?»`, uk:`«Коли, що?»`, en:`"When what?"`}, h:{ru:`Шум в сети. Кремль злее`, uk:`Галас у мережі. Кремль лютіший`, en:`Buzz online. The Kremlin gets angrier`}, fx:{popcorn:10, hype:5, rage:8}}]},
+
+  {id:'t_toad', cond:S=>S.hour>=6, w:2, pic:'prig',
+   title:{ru:`ЖАБОГАДЮКИНГ`, uk:`ЖАБОГАДЮКІНГ`, en:`TOAD-VIPERING`},
+   text:{ru:`Вы снова объясняете стране, что в Кремле не политика, а жабогадюкинг. Лингвисты в восторге.`,
+         uk:`Ви знову пояснюєте країні, що в кремлі не політика, а жабогадюкінг. Українські лінгвісти записують: точніше не скажеш.`,
+         en:`You explain once again that Kremlin politics is just "toad-vipering". Linguists everywhere take notes.`},
+   ch:[{t:{ru:`Развить мысль`, uk:`Розвинути думку`, en:`Elaborate`}, h:{ru:`Шум в сети. Кремль злее`, uk:`Галас у мережі. Кремль лютіший`, en:`Buzz online. The Kremlin gets angrier`}, fx:{hype:9, popcorn:7, rage:7}},
+       {t:{ru:`Хватит зоологии`, uk:`Досить зоології`, en:`Enough zoology`}, h:{ru:`Кремль чуть остынет`, uk:`Кремль трохи охолоне`, en:`The Kremlin cools a bit`}, fx:{rage:-2}}]},
+
+  {id:'t_stare', cond:S=>S.hour>=5, w:2, pic:'prig',
+   title:{ru:`ВЗГЛЯД`, uk:`ПОГЛЯД`, en:`THE STARE`},
+   text:{ru:`Ваш кадр с тяжёлым взглядом в камеру разлетелся с подписью «Пригожин следит только за мной или за вами тоже?»`,
+         uk:`Ваш кадр із важким поглядом у камеру розлетівся з підписом «Пригожин стежить тільки за мною чи за вами теж?»`,
+         en:`Your heavy stare into the camera goes viral: "Is Prigozhin watching only me or you too?"`},
+   ch:[{t:{ru:`Посмотреть ещё строже`, uk:`Подивитися ще суворіше`, en:`Stare harder`}, h:{ru:`Смех и шум в сети`, uk:`Сміх і галас у мережі`, en:`Laughs and buzz online`}, fx:{popcorn:10, hype:5}},
+       {t:{ru:`Улыбнуться`, uk:`Усміхнутися`, en:`Smile`}, h:{ru:`Народ оценит. Бойцы не узнают командира`, uk:`Народ оцінить. Бійці не впізнають командира`, en:`People like it. The men don't recognize you`}, fx:{love:6, morale:-2}}]},
+
+  {id:'t_hell', cond:S=>S.morale<45, w:2, pic:'prig',
+   title:{ru:`«В АДУ МЫ БУДЕМ ЛУЧШИМИ»`, uk:`«У ПЕКЛІ МИ БУДЕМО НАЙКРАЩИМИ»`, en:`"BEST IN HELL"`},
+   text:{ru:`Колонна устала. Кто-то включает вашу старую речь под эпичную музыку. Её уже смонтировали под «Гладиатора».`,
+         uk:`Колона втомилася. Хтось вмикає вашу стару промову під епічну музику. Її вже змонтували під «Гладіатора».`,
+         en:`The column is tired. Someone plays your old speech over epic music. TikTok has already cut it to Gladiator.`},
+   ch:[{t:{ru:`Сказать её вживую`, uk:`Сказати її наживо`, en:`Say it live`}, h:{ru:`Бойцы воспрянут. Кремль злее`, uk:`Бійці збадьоряться. Кремль лютіший`, en:`Morale soars. The Kremlin gets angrier`}, fx:{morale:12, hype:5, rage:4}},
+       {t:{ru:`Выключить`, uk:`Вимкнути`, en:`Turn it off`}, h:{ru:`Бойцы спокойнее`, uk:`Бійці спокійніші`, en:`The men stay calm`}, fx:{morale:3}}]},
+
+  {id:'t_vacancy', cond:S=>S.hour>=3, w:2, pic:'phone',
+   title:{ru:`ВАКАНСИЯ`, uk:`ВАКАНСІЯ`, en:`NOW HIRING`},
+   text:{ru:`Студенты массово шутят про «вахту»: график свободный, зарплата отличная, командировка в Москву.`,
+         uk:`Студенти масово жартують про «вахту»: вільний графік, гарна зарплата, відрядження до москви. Квиток в один бік.`,
+         en:`Students joke about "the job": flexible hours, great pay, business trip to Moscow included.`},
+   ch:[{t:{ru:`Открыть набор на марше`, uk:`Відкрити набір просто на марші`, en:`Recruit on the move`}, h:{ru:`Пополнение. Кремль злее`, uk:`Поповнення. Кремль лютіший`, en:`Reinforcements. The Kremlin gets angrier`}, fx:{fighters:400, rage:6, morale:-3}},
+       {t:{ru:`Мест нет`, uk:`Місць немає`, en:`Positions filled`}, h:{ru:`Бойцы спокойнее`, uk:`Бійці спокійніші`, en:`The men stay calm`}, fx:{morale:3}}]},
+
+  {id:'t_chef', cond:S=>S.hour>=10, w:2, pic:'prig',
+   title:{ru:`ПОВАР`, uk:`КУХАР`, en:`THE CHEF`},
+   text:{ru:`Кто-то в комментариях только сейчас вспомнил, что вы раньше кормили Кремль. Теперь Кремль нервно смотрит в тарелку.`,
+         uk:`Хтось у коментарях тільки зараз згадав, що ви раніше годували кремль. Тепер кремль нервово дивиться в тарілку.`,
+         en:`Commenters just remembered you used to cater the Kremlin. The Kremlin is now staring nervously at its lunch.`},
+   ch:[{t:{ru:`«Меню не поменялось»`, uk:`«Меню не змінилося»`, en:`"The menu hasn't changed"`}, h:{ru:`Шум в сети. Кремль злее`, uk:`Галас у мережі. Кремль лютіший`, en:`Buzz online. The Kremlin gets angrier`}, fx:{popcorn:10, rage:9, hype:5}},
+       {t:{ru:`Без кулинарии`, uk:`Без кулінарії`, en:`No cooking jokes`}, h:{ru:`Кремль чуть остынет`, uk:`Кремль трохи охолоне`, en:`The Kremlin cools a bit`}, fx:{rage:-2}}]},
+
+  {id:'t_hoi', cond:S=>S.fuel<35, w:2, pic:'army',
+   title:{ru:`NO SUPPLY`, uk:`NO SUPPLY`, en:`NO SUPPLY`},
+   text:{ru:`Геймеры рисуют вашу колонну в стратегии: значок «нет снабжения» мигает. Интендант смотрит на это с уважением.`,
+         uk:`Геймери малюють вашу колону в стратегії: значок «немає постачання» блимає. Ще трохи, і буде як у рф під Києвом.`,
+         en:`Strategy gamers recreate your column: the "no supply" icon is blinking. Your quartermaster nods grimly.`},
+   ch:[{t:{ru:`Срочно найти солярку`, uk:`Терміново знайти солярку`, en:`Find diesel, now`}, h:{ru:`Топливо будет. Народ поморщится`, uk:`Пальне буде. Народ скривиться`, en:`Fuel. People wince`}, fx:{fuel:10, love:-4}},
+       {t:{ru:`Едем на парах`, uk:`Їдемо на парах`, en:`Run on fumes`}, h:{ru:`Немного шума. Бойцы приуныют`, uk:`Трохи галасу. Бійці скиснуть`, en:`A little buzz. The men sag`}, fx:{hype:4, morale:-3}}]},
+
+  {id:'t_venezuela', cond:S=>S.wigs>=1, w:2, pic:'africa',
+   title:{ru:`ПЛАН Б`, uk:`ПЛАН Б`, en:`PLAN B`},
+   text:{ru:`Двойник интересуется: если Африка не подойдёт, как насчёт Венесуэлы? Там тепло и не задают вопросов.`,
+         uk:`Двійник цікавиться: якщо Африка не підійде, як щодо Венесуели? Там тепло і не ставлять питань.`,
+         en:`Your body double asks: if Africa doesn't work out, how about Venezuela? Warm, and nobody asks questions.`},
+   ch:[{t:{ru:`Взять второй парик`, uk:`Взяти другу перуку`, en:`Pack a spare wig`}, h:{ru:`Ещё парик. Бойцы насторожатся`, uk:`Ще перука. Бійці насторожаться`, en:`Another wig. The men get suspicious`}, fx:{wigs:1, popcorn:6, morale:-3}},
+       {t:{ru:`Сначала Москва`, uk:`Спершу Москва`, en:`Moscow first`}, h:{ru:`Бойцы бодрее`, uk:`Бійці бадьоріші`, en:`Morale up`}, fx:{morale:4}}]},
+
+  {id:'t_mgs', cond:S=>S.hour>=14, w:1, pic:'luka',
+   title:{ru:`КОРОЛЬ ПОПА ИЗ МИНСКА`, uk:`КОРОЛЬ ПОПУ З МІНСЬКА`, en:`KING OF POP, MINSK EDITION`},
+   text:{ru:`В сети мем: Батька в образе Майкла Джексона плавно отводит от себя ствол. Батьке показали. Он попросил найти автора и выдать ему перчатку.`,
+         uk:`У мережі мем: Батька в образі Майкла Джексона плавно відводить від себе ствол. Батьці показали. Він попросив знайти автора й видати йому рукавичку.`,
+         en:`New meme: Lukashenko as Michael Jackson, smoothly pushing a gun barrel away from himself. He's seen it. He asked to find the author and issue him a glove.`},
+   ch:[{t:{ru:`Переслать Батьке с сердечком`, uk:`Переслати Батьці з сердечком`, en:`Forward it to him with a heart`}, h:{ru:`Батька подобреет. Шум в сети`, uk:`Батька подобрішає. Галас у мережі`, en:`Minsk warms up. Buzz online`}, fx:{luka:6, popcorn:8}},
+       {t:{ru:`Сделать свой: вы в роли Джексона`, uk:`Зробити свій: ви в ролі Джексона`, en:`Make your own, starring you`}, h:{ru:`Бойцам смешно, Батька ревнует`, uk:`Бійцям смішно, Батька ревнує`, en:`The men laugh, Minsk gets jealous`}, fx:{popcorn:12, morale:3, luka:-4}}]},
+
+  {id:'t_phoneguy', cond:S=>S.hour>=12, w:1, pic:'phone',
+   title:{ru:`РЕМИКС «ГДЕ СНАРЯДЫ»`, uk:`РЕМІКС «ДЕ СНАРЯДИ»`, en:`"WHERE'S THE AMMO" REMIX`},
+   text:{ru:`Ваше майское видео, где вы требуете снаряды у Шойгу и Герасимова, школьники положили на бит. В колонне его ставят как будильник.`,
+         uk:`Ваше травневе відео, де ви вимагаєте снаряди в Шойгу й Герасимова, школярі поклали на біт. У колоні його ставлять як будильник.`,
+         en:`Your May video yelling at Shoigu and Gerasimov for ammo got put on a beat. The column uses it as an alarm clock.`},
+   ch:[{t:{ru:`Записать второй куплет`, uk:`Записати другий куплет`, en:`Record verse two`}, h:{ru:`Шум в сети. Кремль злее`, uk:`Галас у мережі. Кремль лютіший`, en:`Buzz online. The Kremlin gets angrier`}, fx:{popcorn:10, hype:4, rage:4}},
+       {t:{ru:`Попросить удалить`, uk:`Попросити видалити`, en:`Ask them to take it down`}, h:{ru:`Кремль чуть остынет. Шума меньше`, uk:`Кремль трохи охолоне. Галасу менше`, en:`The Kremlin cools a bit. Less buzz`}, fx:{hype:-3, rage:-2}}]},
+);
+
+// Extra ticker lines from the same feeds
+TICKER.ru.push([8,27,`Опрос: 64% россиян не знают, кто такой «некий мистер П». Остальные отказались отвечать`],[3,27,`Минобороны: боеприпасы есть. Где, уточняется`]);
+TICKER.uk.push([8,27,`Опитування: 64% росіян не знають, хто такий «якийсь містер П». Решта відмовилася відповідати`],[3,27,`Мінборони рф: боєприпаси є. Де, уточнюється`]);
+TICKER.en.push([8,27,`Poll: 64% of Russians don't know who "a certain Mr. P" is. The rest declined to answer`],[3,27,`Russian MoD: ammunition exists. Location being clarified`]);
